@@ -15,8 +15,8 @@ RUN tlmgr update --self && \
     xkeyval \
     xstring
 
-USER user:user
+USER 10000:10001
 
-HEALTHCHECK CMD latexmk -v || exit 1
+HEALTHCHECK CMD ["latexmk", "-v"]
 
 ENTRYPOINT ["latexmk"]
