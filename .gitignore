@@ -285,3 +285,7 @@ TSWLatexianTemp*
 
 # Claude Code
 .claude
+.mcp.json
+
+# Local environment
+.env
