@@ -22,4 +22,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Build LaTex artifacts
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build

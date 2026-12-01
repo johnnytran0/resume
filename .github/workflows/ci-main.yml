@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Build LaTex artifacts
-        uses: ./.github/actions/build
+        uses: $/.github/actions/build
       - name: Validate tag is semver
         env:
           TAG_NAME: ${{ github.ref_name }}
