@@ -29,10 +29,11 @@ clean-all: clean
 docker: docker-build docker-run
 
 docker-build:
-	docker build --tag=pandoc/pdflatex .
+	docker build --platform linux/amd64 --tag=pandoc/pdflatex .
 
 docker-run:
 	docker run -i --rm \
+		--platform linux/amd64 \
 		--network none \
 		-u "$(shell id -u):$(shell id -g)" \
 		-v ${PWD}:/data \
