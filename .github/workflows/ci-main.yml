@@ -33,7 +33,7 @@ jobs:
             echo "Error: tag '$TAG_NAME' is not valid semver (expected vMAJOR.MINOR.PATCH)"
             exit 1
           fi
-      - name: Create or update tagged release
+      - name: Attach artifacts to GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG_NAME: ${{ github.ref_name }}
