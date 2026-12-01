@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/johnnytran0/resume/compare/v1.4.0...v1.4.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **ci:** attach build artifacts to existing tagged release ([#61](https://github.com/johnnytran0/resume/issues/61)) ([2cab2d3](https://github.com/johnnytran0/resume/commit/2cab2d3d01be80ab1c40ceb75e6a0f510dcb7c0e))
+
 ## [1.4.0](https://github.com/johnnytran0/resume/compare/v1.3.5...v1.4.0) (2026-12-01)
 
 
