@@ -3,8 +3,10 @@ PDFLATEX_ENV = SOURCE_DATE_EPOCH=$$(git log -1 --no-patch --format=%ct)
 SHELL= /bin/sh
 SUPER_LINTER_IMAGE = $(shell sed -n 's/^FROM //p' Dockerfile.lint)
 TEX_FILENAME = resume-johnny-tran
+# Release to diff against; defaults to the newest non-draft release
+BASE_TAG ?= $$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName')
 
-.PHONY: all brew clean clean-all docker docker-build docker-run lint
+.PHONY: all brew clean clean-all diff docker docker-build docker-run lint
 
 all: output/${TEX_FILENAME}.pdf
 
@@ -18,6 +20,12 @@ output/$(TEX_FILENAME).pdf: tex/glyphtounicode.tex
 
 brew:
 	brew install ghostscript imagemagick texlive
+
+# Visual diff of the local build against a release's PDF (requires gh)
+diff: output/${TEX_FILENAME}.pdf
+	rm -rf output/release output/diff
+	gh release download "${BASE_TAG}" --pattern '${TEX_FILENAME}.pdf' --dir output/release
+	scripts/visual-diff.sh output/release/${TEX_FILENAME}.pdf output/${TEX_FILENAME}.pdf output/diff
 
 clean:
 	latexmk -C tex/resume.tex
