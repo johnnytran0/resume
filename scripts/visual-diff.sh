@@ -91,7 +91,7 @@ for ((i = 0; i < pages; i++)); do
     echo "compare failed on page $((i + 1)): $ae" >&2
     exit "$rc"
   fi
-  ae=${ae%% *} # IM7 prints "N (normalized)"; keep N.
+  ae=${ae%% *}              # IM7 prints "N (normalized)"; keep N.
   ae=$(printf '%.0f' "$ae") # IM7 may report a fractional count.
 
   # Flatten the diff (unchanged pixels are a translucent lowlight) and caption each panel.
