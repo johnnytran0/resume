@@ -28,13 +28,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           base_tag=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName')
-          if ! gh release download "$base_tag" --pattern "${TEX_FILENAME}.pdf" --dir "$RUNNER_TEMP/release"; then
-            echo "No ${TEX_FILENAME}.pdf on release ${base_tag}; skipping visual diff." >> "$GITHUB_STEP_SUMMARY"
+          pdf="${TEX_FILENAME}.pdf"
+          if ! gh release download "$base_tag" --pattern "$pdf" --dir "$RUNNER_TEMP/release"; then
+            echo "No ${pdf} on release ${base_tag}; skipping visual diff." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           {
             echo "## Visual diff vs \`${base_tag}\`"
-            scripts/visual-diff.sh "$RUNNER_TEMP/release/${TEX_FILENAME}.pdf" "output/${TEX_FILENAME}.pdf" "$RUNNER_TEMP/visual-diff"
+            scripts/visual-diff.sh "$RUNNER_TEMP/release/$pdf" "output/$pdf" "$RUNNER_TEMP/visual-diff"
             echo
             echo "Download the \`visual-diff\` artifact for the side-by-side images."
           } >> "$GITHUB_STEP_SUMMARY"
