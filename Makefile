@@ -25,7 +25,8 @@ brew:
 diff: output/${TEX_FILENAME}.pdf
 	rm -rf output/release output/diff
 	gh release download "${BASE_TAG}" --pattern '${TEX_FILENAME}.pdf' --dir output/release
-	scripts/visual-diff.sh output/release/${TEX_FILENAME}.pdf output/${TEX_FILENAME}.pdf output/diff
+	BASE_LABEL="${BASE_TAG}" HEAD_LABEL=local \
+		scripts/visual-diff.sh output/release/${TEX_FILENAME}.pdf output/${TEX_FILENAME}.pdf output/diff
 
 clean:
 	latexmk -C tex/resume.tex
