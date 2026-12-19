@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.2](https://github.com/johnnytran0/resume/compare/v1.4.1...v1.4.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **release:** force tag creation for draft releases ([#63](https://github.com/johnnytran0/resume/issues/63)) ([5662c41](https://github.com/johnnytran0/resume/commit/5662c416458a5f5cc5a5dddbcc8dabe6a015f2a2))
+
 ## [1.4.1](https://github.com/johnnytran0/resume/compare/v1.4.0...v1.4.1) (2026-12-01)
 
 
