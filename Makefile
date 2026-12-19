@@ -14,19 +14,24 @@ tex/glyphtounicode.tex:
 	wget https://raw.githubusercontent.com/TeX-Live/texlive-source/svn70897/texk/lcdf-typetools/lcdf-typetools-src/glyphtounicode.tex \
 		--directory-prefix=tex/
 
-output/$(TEX_FILENAME).pdf: tex/glyphtounicode.tex
+output/$(TEX_FILENAME).pdf: tex/glyphtounicode.tex tex/resume.tex
 	${PDFLATEX_ENV} latexmk tex/resume.tex
 	mv output/resume.pdf output/${TEX_FILENAME}.pdf
 
 brew:
 	brew install ghostscript imagemagick texlive
 
-# Visual diff of the local build against a release's PDF (requires gh)
+# Visual diff of the local build against a release, both built with the local
+# toolchain so TeX version differences don't show up as changes (requires gh)
 diff: output/${TEX_FILENAME}.pdf
-	rm -rf output/release output/diff
-	gh release download "${BASE_TAG}" --pattern '${TEX_FILENAME}.pdf' --dir output/release
-	BASE_LABEL="${BASE_TAG}" HEAD_LABEL=local \
-		scripts/visual-diff.sh output/release/${TEX_FILENAME}.pdf output/${TEX_FILENAME}.pdf output/diff
+	rm -rf output/base output/diff
+	tag="${BASE_TAG}" && \
+	git clone --quiet . output/base && \
+	git -C output/base checkout --quiet "$$tag" && \
+	cp tex/glyphtounicode.tex output/base/tex/ && \
+	(cd output/base && ${PDFLATEX_ENV} latexmk -silent tex/resume.tex >/dev/null) && \
+	BASE_LABEL="$$tag" HEAD_LABEL=local \
+		scripts/visual-diff.sh output/base/output/resume.pdf output/${TEX_FILENAME}.pdf output/diff
 
 clean:
 	latexmk -C tex/resume.tex
