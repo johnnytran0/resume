@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.3](https://github.com/johnnytran0/resume/compare/v1.4.2...v1.4.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **resume:** abbreviate Dec. consistently in Principal Software Engineer dates ([#65](https://github.com/johnnytran0/resume/issues/65)) ([bd4a719](https://github.com/johnnytran0/resume/commit/bd4a719a453255f4ec082cb6da91eb18ae6fa7e5))
+
 ## [1.4.2](https://github.com/johnnytran0/resume/compare/v1.4.1...v1.4.2) (2026-12-19)
 
 
