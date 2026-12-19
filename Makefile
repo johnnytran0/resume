@@ -3,8 +3,10 @@ PDFLATEX_ENV = SOURCE_DATE_EPOCH=$$(git log -1 --no-patch --format=%ct)
 SHELL= /bin/sh
 SUPER_LINTER_IMAGE = $(shell sed -n 's/^FROM //p' Dockerfile.lint)
 TEX_FILENAME = resume-johnny-tran
+# Release to diff against; defaults to the newest non-draft release
+BASE_TAG ?= $$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName')
 
-.PHONY: all brew clean clean-all docker docker-build docker-run lint
+.PHONY: all brew clean clean-all diff docker docker-build docker-run lint
 
 all: output/${TEX_FILENAME}.pdf
 
@@ -12,12 +14,24 @@ tex/glyphtounicode.tex:
 	wget https://raw.githubusercontent.com/TeX-Live/texlive-source/svn70897/texk/lcdf-typetools/lcdf-typetools-src/glyphtounicode.tex \
 		--directory-prefix=tex/
 
-output/$(TEX_FILENAME).pdf: tex/glyphtounicode.tex
+output/$(TEX_FILENAME).pdf: tex/glyphtounicode.tex tex/resume.tex
 	${PDFLATEX_ENV} latexmk tex/resume.tex
 	mv output/resume.pdf output/${TEX_FILENAME}.pdf
 
 brew:
 	brew install ghostscript imagemagick texlive
+
+# Visual diff of the local build against a release, both built with the local
+# toolchain so TeX version differences don't show up as changes (requires gh)
+diff: output/${TEX_FILENAME}.pdf
+	rm -rf output/base output/diff
+	tag="${BASE_TAG}" && \
+	git clone --quiet . output/base && \
+	git -C output/base checkout --quiet "$$tag" && \
+	cp tex/glyphtounicode.tex output/base/tex/ && \
+	(cd output/base && ${PDFLATEX_ENV} latexmk -silent tex/resume.tex >/dev/null) && \
+	BASE_LABEL="$$tag" HEAD_LABEL=local \
+		scripts/visual-diff.sh output/base/output/resume.pdf output/${TEX_FILENAME}.pdf output/diff
 
 clean:
 	latexmk -C tex/resume.tex
